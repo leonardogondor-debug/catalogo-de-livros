@@ -5,7 +5,7 @@ import BookForm from "./components/BookForm";
 const App: React.FC = () => {
    return (
     <div>
-      <h1>Biblioteca React + TS</h1>
+      <h1>Catalogo de Livros</h1>
       <BookForm onAdd={() => window.location.reload()} />
       <BookList />
     </div>

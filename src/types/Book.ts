@@ -1,4 +1,4 @@
-export default interface Book {
+export interface Book {
     _id?: string;
     titulo: string;
     autor: string;

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Book } from "../types/Book";
+import type { Book } from "../types/Book";
 import { api } from "../services/api";
 
 interface BookFormProps {
@@ -16,7 +16,7 @@ const BookForm: React.FC<BookFormProps> = ({ onAdd }) => {
         const newLivro: Book = { titulo, autor, status};
 
         try {
-            await api.post("/", newLivro);
+            await api.post("/books", newLivro);
             onAdd(); //recarrega lista
             setTitulo("");
             setAutor("");
