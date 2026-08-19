@@ -1,6 +1,7 @@
 import React from "react";
 import type { Book } from "../types/Book";
 
+//define as propriedades que o componente recebe
 interface BookItemProps {
     book: Book;
     onRemove: (id: string) => void;
@@ -8,7 +9,7 @@ interface BookItemProps {
 }
 
 const BookItem: React.FC<BookItemProps> = ({ book, onRemove, atualizaStatus }) => {
-
+    ///funcao que alterna o status do livro
     const alternaStatus = () => {
         const newStatus = book.status === "Lido" ? "Não lido" : "Lido";
         if (book._id) {

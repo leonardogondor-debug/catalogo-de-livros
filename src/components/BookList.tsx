@@ -4,8 +4,10 @@ import { api } from "../services/api";
 import BookItem from "./BookItem";
 
 const BookList: React.FC = () => {
+    //cria estado local para armazenar a lista de livros
     const [livros, setLivros] = useState<Book[]>([]);
 
+    //busca livro da api e atualiza o estado
     const buscaLivro = async () => {
         try {
             const resposta = await api.get("/books");
@@ -14,7 +16,8 @@ const BookList: React.FC = () => {
             console.error("Erro ao buscar livro", error);
         }
     };
-
+    
+    //remove livro da api
     const removeLivro = async (id: string) => {
         try {
             await api.delete(`/books/${id}`);
@@ -24,17 +27,30 @@ const BookList: React.FC = () => {
         }
     };
 
+    //atualiza status e mostra a mudança no estado local
     const atualizaStatus = async (id: string, newStatus: "Lido" | "Não lido") => {
         try {
-            await api.put(`/books/${id}`, {status: newStatus});
-            setLivros(livros.map(book =>
-                book._id === id ? { ...book, status: newStatus } : book
+            //encontra livro
+            const livro = livros.find(b => b._id === id);
+            if (!livro) return;
+
+            // remove id e envia objeto completo
+            const { _id, ...resto } = livro;
+            const atualizado = { ...resto, status: newStatus};
+
+            //envia a api
+            await api.put(`/books/${id}`, atualizado);
+
+            //atualiza estado local
+            setLivros(livros.map(book => 
+                book._id === id ? { ...livro, status: newStatus} : book
             ));
         } catch (error) {
             console.error("Erro ao atualizar status", error);
         }
     };
 
+    //executa apenas uma vez ao montar o componenete carrega a lista inicial
     useEffect(() =>{
         buscaLivro();
     }, []);
