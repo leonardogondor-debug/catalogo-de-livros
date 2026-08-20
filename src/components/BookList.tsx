@@ -57,7 +57,7 @@ const BookList: React.FC = () => {
 
     return (
         <div>
-            <h2>Livros</h2>
+            <h2 className="text-2xl">Livros</h2>
             {livros.map(book => (
                 <BookItem key={book._id} 
                           book={book} 

@@ -31,8 +31,9 @@ const BookForm: React.FC<BookFormProps> = ({ onAdd }) => {
     };
 
     return (
-        <form className=" grid grid-cols-1 bg-black" onSubmit={handleSubmit}>
+        <form className="grid grid-cols-1 lg:grid-cols-4 lg:h-20 border-4 m-2 p-2 rounded-lg" onSubmit={handleSubmit}>
             <input
+              className="border-4 m-1 p-1 rounded-lg"
               type="text"
               placeholder="Titulo"
               value={titulo}
@@ -41,6 +42,7 @@ const BookForm: React.FC<BookFormProps> = ({ onAdd }) => {
             />
 
             <input 
+              className="border-4 m-1 p-1 rounded-lg"
               type="text"
               placeholder="Autor"
               value={autor}
@@ -48,11 +50,11 @@ const BookForm: React.FC<BookFormProps> = ({ onAdd }) => {
               required
             />
 
-            <select value={status} onChange={e => setStatus(e.target.value as "Lido" | "Não lido")}>
+            <select className="border-4 m-1 p-1 rounded-lg" value={status} onChange={e => setStatus(e.target.value as "Lido" | "Não lido")}>
                 <option value="Não lido">Não lido</option>
                 <option value="Lido">Lido</option>
             </select>
-            <button type="submit">Adicionar</button>
+            <button  className="border-4 m-1 p-1 bg-green-400 hover:bg-green-300 rounded-lg" type="submit">Adicionar</button>
         </form>
     );
 };
